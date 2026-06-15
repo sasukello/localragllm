@@ -1,0 +1,43 @@
+# Minimal requirements for Local LLM RAG
+# Use this if you have issues with the full requirements.txt
+
+# Core
+python-dotenv
+pydantic
+pydantic-settings
+
+# LLM
+ollama
+langchain>=0.3.0
+langchain-community>=0.3.0
+
+# PDF
+pypdf
+pdfplumber
+
+# Neo4j
+neo4j
+
+# API
+fastapi
+uvicorn[standard]
+
+# Utils
+numpy
+tqdm
+click
+loguru
+
+# Cache
+redis
+
+
+
+
+
+
+
+
+
+
+

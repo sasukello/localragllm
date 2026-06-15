@@ -1,0 +1,36 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Monitorear la API FastAPI
+  - job_name: 'api'
+    static_configs:
+      - targets: ['host.docker.internal:8000']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 15s
+
+  # Monitorear Prometheus mismo
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Monitorear Neo4j via exportador
+  - job_name: 'neo4j'
+    static_configs:
+      - targets: ['host.docker.internal:9400']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  # Monitorear Redis via exportador
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['host.docker.internal:9121']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # Monitorear Grafana
+  - job_name: 'grafana'
+    static_configs:
+      - targets: ['grafana:3000']
+    metrics_path: '/metrics'
